@@ -1,0 +1,37 @@
+# Archivos de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Entornos virtuales
+venv/
+env/
+ENV/
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de datos (opcional - descomenta si no quieres subirlos)
+# datos_popeyos.json
+
+# Logs
+*.log
+
+# Archivos compilados
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Otros
+*.bak
+*.tmp

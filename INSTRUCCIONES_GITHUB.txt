@@ -1,0 +1,94 @@
+========================================
+   SUBIR PROYECTO A GITHUB
+========================================
+
+PASO 1: Crear cuenta en GitHub (si no tienes)
+---------------------------------------------
+1. Ve a: https://github.com/
+2. Click en "Sign up"
+3. Sigue las instrucciones
+
+PASO 2: Crear un nuevo repositorio
+----------------------------------
+1. Inicia sesión en github.com
+2. Click en el botón "+" (arriba a la derecha)
+3. Selecciona "New repository"
+4. Configura:
+   - Repository name: control-popeyos
+   - Description: Sistema de control de popeyos
+   - Selecciona "Public" o "Private"
+   - NO marques "Initialize this repository with a README"
+5. Click "Create repository"
+
+PASO 3: Subir los archivos desde tu computadora
+------------------------------------------------
+
+OPCION A: Usando Git Bash (RECOMENDADO)
+----------------------------------------
+
+1. Abre Git Bash en la carpeta del proyecto
+   (Click derecho > "Git Bash Here")
+
+2. Escribe los siguientes comandos:
+
+   # Configurar Git (solo la primera vez)
+   git config --global user.name "TuNombre"
+   git config --global user.email "tu@email.com"
+
+   # Inicializar repositorio
+   git init
+
+   # Agregar todos los archivos
+   git add .
+
+   # Hacer el primer commit
+   git commit -m "Primer commit - Sistema de Control de Popeyos"
+
+   # Agregar el repositorio remoto
+   git remote add origin https://github.com/TU_USUARIO/control-popeyos.git
+
+   # Subir los archivos
+   git push -u origin master
+
+   (Reemplaza "TU_USUARIO" con tu usuario de GitHub)
+
+
+OPCION B: Usando GitHub Desktop
+-------------------------------
+
+1. Descarga GitHub Desktop:
+   https://desktop.github.com/
+
+2. Instala y abre GitHub Desktop
+3. Click en "Clone a repository"
+4. Selecciona tu repositorio
+5. Arrastra los archivos del proyecto a la carpeta del repositorio
+6. Escribe un mensaje de commit
+7. Click en "Commit to master"
+8. Click en "Push origin"
+
+
+OPCION C: Subir directamente desde GitHub
+-----------------------------------------
+
+1. En la pagina de tu repositorio vacio en GitHub
+2. Click en "uploading an existing file"
+3. Arrastra todos los archivos de la carpeta
+4. Escribe un mensaje de commit
+5. Click en "Commit changes"
+
+
+PASO 4: Verificar
+-----------------
+1. Ve a: https://github.com/TU_USUARIO/control-popeyos
+2. Deberias ver todos tus archivos
+3. El README.md aparecera como pagina principal
+
+
+COMANDOS UTILES DE GIT
+----------------------
+git status          - Ver estado de archivos
+git add archivo.py  - Agregar archivo especifico
+git commit -m "msg" - Guardar cambios
+git push            - Subir cambios
+git pull            - Bajar cambios
