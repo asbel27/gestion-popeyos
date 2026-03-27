@@ -1,0 +1,39 @@
+{
+  "cantidad_inicial": 40,
+  "precio_costo": 1000.0,
+  "precio_venta": 70.0,
+  "cantidad_actual": 29,
+  "ventas": [],
+  "historial": [],
+  "id_venta_actual": 1,
+  "fiados": [
+    {
+      "id": 1,
+      "nombre": "chin",
+      "cantidad": 3,
+      "precio_unitario": 70.0,
+      "total": 210.0,
+      "fecha": "2026-03-27 01:19:40",
+      "pagado": false
+    },
+    {
+      "id": 2,
+      "nombre": "mami",
+      "cantidad": 5,
+      "precio_unitario": 70.0,
+      "total": 350.0,
+      "fecha": "2026-03-27 01:19:49",
+      "pagado": false
+    },
+    {
+      "id": 3,
+      "nombre": "eddi",
+      "cantidad": 3,
+      "precio_unitario": 70.0,
+      "total": 210.0,
+      "fecha": "2026-03-27 01:19:57",
+      "pagado": false
+    }
+  ],
+  "id_fiado_actual": 4
+}

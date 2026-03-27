@@ -1,0 +1,55 @@
+========================================
+ INSTRUCCIONES PARA INSTALAR Y EJECUTAR
+        SISTEMA DE POPEYOS
+========================================
+
+OPCIÓN 1: INSTALAR PYTHON (Recomendado)
+----------------------------------------
+
+1. Descarga Python desde:
+   https://www.python.org/downloads/
+
+2. Durante la instalación, MARCA la opción:
+   ✓ "Add Python to PATH"
+
+3. Después de instalar Python, abre una terminal
+   (cmd.exe) y escribe:
+   
+   pip install tkinter
+   
+   (Normalmente ya viene incluido con Python)
+
+4. Ahora haz doble clic en "ejecutar.bat"
+   para iniciar el sistema.
+
+
+OPCIÓN 2: CREAR ACCESO DIRECTO
+------------------------------
+
+1. Instala Python siguiendo los pasos de arriba
+
+2. Ejecuta el archivo:
+   "crear_acceso_directo.bat"
+
+3. Se creará un acceso directo
+   "Sistema Popeyos" en tu escritorio
+
+
+OPCIÓN 3: USAR DESDE VS CODE
+----------------------------
+
+1. Abre VS Code
+2. Abre la carpeta del proyecto
+3. Presiona F5 o el botón "Run"
+4. El sistema se ejecutará
+
+
+REQUISITOS:
+-----------
+- Windows 10 o superior
+- Python 3.7 o superior
+- tkinter (incluido con Python)
+
+
+NOTA: Si ya tienes Python instalado y sigue sin funcionar,
+prueba reiniciar tu computadora.
