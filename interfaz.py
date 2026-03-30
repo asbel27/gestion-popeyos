@@ -260,8 +260,9 @@ class InterfazPopeyos:
         ventas_frame.pack(fill="x", padx=20, pady=10)
         
         # Título con contador
-        titulo_frame = tk.Frame(ventas_frame, bg=self.colores["blanco"])
+        titulo_frame = tk.Frame(ventas_frame, bg=self.colores["blanco"], height=60)
         titulo_frame.pack(fill="x", padx=15, pady=(15, 5))
+        titulo_frame.pack_propagate(False)  # Mantener altura fija
         
         tk.Label(
             titulo_frame,
@@ -271,15 +272,69 @@ class InterfazPopeyos:
             fg=self.colores["texto"]
         ).pack(side="left")
         
-        # Stock disponible grande
+        # Stock disponible grande con botones de ajuste
+        stock_frame = tk.Frame(titulo_frame, bg=self.colores["blanco"])
+        stock_frame.pack(side="right", padx=(10, 0))
+        
         self.label_stock = tk.Label(
-            titulo_frame,
+            stock_frame,
             text="Stock: -",
             font=("Arial", 16, "bold"),
             bg=self.colores["blanco"],
             fg=self.colores["gris"]
         )
         self.label_stock.pack(side="right")
+        
+        # Botón para quitar stock (-)
+        self.boton_quitar_stock = tk.Button(
+            stock_frame,
+            text="-",
+            font=("Arial", 16, "bold"),
+            bg=self.colores["peligro"],
+            fg=self.colores["blanco"],
+            width=2,
+            command=self.quitar_stock,
+            relief="raised",
+            cursor="hand2"
+        )
+        self.boton_quitar_stock.pack(side="right", padx=5)
+        
+        # Botón para agregar stock (+)
+        self.boton_agregar_stock = tk.Button(
+            stock_frame,
+            text="+",
+            font=("Arial", 16, "bold"),
+            bg=self.colores["exito"],
+            fg=self.colores["blanco"],
+            width=2,
+            command=self.agregar_stock,
+            relief="raised",
+            cursor="hand2"
+        )
+        self.boton_agregar_stock.pack(side="right", padx=5)
+        
+        # Botón para registrar popeyos que uno se come
+        self.boton_consumo_propio = tk.Button(
+            stock_frame,
+            text="😊",
+            font=("Arial", 14),
+            bg=self.colores["alerta"],
+            fg=self.colores["blanco"],
+            width=2,
+            command=self.consumo_propio,
+            relief="raised",
+            cursor="hand2"
+        )
+        self.boton_consumo_propio.pack(side="right", padx=(5, 10))
+        
+        # Etiqueta descriptiva
+        tk.Label(
+            stock_frame,
+            text="Ajustar:",
+            font=("Arial", 10),
+            bg=self.colores["blanco"],
+            fg=self.colores["gris"]
+        ).pack(side="right", padx=(0, 10))
         
         # Panel de datos del inventario
         datos_frame = tk.Frame(ventas_frame, bg="#f8fafc", relief="solid", bd=1)
@@ -448,6 +503,9 @@ class InterfazPopeyos:
         # Columna 4 - Fiados
         self.label_fiados_total = self.crear_stat_card(stats_grid, "Deben (Bs)", "Bs. 0.00", 0, 6, "#9C27B0")
         self.label_fiados_cantidad = self.crear_stat_card(stats_grid, "Fiados (uds)", "0", 0, 7, "#9C27B0")
+        
+        # Columna 5 - Consumo propio
+        self.label_consumo_propio = self.crear_stat_card(stats_grid, "Consumo Propio", "0", 0, 8, self.colores["alerta"])
     
     def crear_stat_card(self, parent, titulo, valor, row, col, color):
         """Crea una tarjeta de estadística."""
@@ -1426,6 +1484,188 @@ class InterfazPopeyos:
             command=ventana_fiados.destroy
         ).pack(side="left", padx=10)
     
+    def consumo_propio(self):
+        """Registra popeyos que uno mismo se come (consumo propio)."""
+        # Verificar si hay inventario configurado
+        if not hasattr(self.sistema, 'cantidad_inicial') or self.sistema.cantidad_inicial == 0:
+            messagebox.showwarning("Sin Configuracion", "Primero debes configurar el inventario\n(Cantidad inicial, precio costo, precio venta)")
+            return
+        
+        # Verificar si hay stock disponible
+        if self.sistema.cantidad_actual <= 0:
+            messagebox.showwarning("Sin Stock", "No hay popeyos disponibles para registrar consumo propio.")
+            return
+        
+        # Ventana para ingresar cantidad
+        ventana_consumo = tk.Toplevel(self.root)
+        ventana_consumo.title("Consumo Propio")
+        ventana_consumo.geometry("320x280")
+        ventana_consumo.resizable(False, False)
+        ventana_consumo.configure(bg=self.colores["blanco"])
+        ventana_consumo.transient(self.root)
+        ventana_consumo.grab_set()
+        
+        # Centrar ventana
+        ventana_consumo.update_idletasks()
+        x = (ventana_consumo.winfo_screenwidth() // 2) - (320 // 2)
+        y = (ventana_consumo.winfo_screenheight() // 2) - (280 // 2)
+        ventana_consumo.geometry(f"320x280+{x}+{y}")
+        
+        # Título
+        tk.Label(
+            ventana_consumo,
+            text="😋 Consumo Propio",
+            font=("Arial", 14, "bold"),
+            bg=self.colores["blanco"],
+            fg=self.colores["primario"]
+        ).pack(pady=(15, 10))
+        
+        # Stock disponible
+        stock_label = tk.Label(
+            ventana_consumo,
+            text=f"Stock disponible: {self.sistema.cantidad_actual} popeyos",
+            font=("Arial", 10),
+            bg=self.colores["blanco"],
+            fg=self.colores["gris"]
+        )
+        stock_label.pack(pady=5)
+        
+        # Consumo propio acumulado
+        consumo_label = tk.Label(
+            ventana_consumo,
+            text=f"😋 Total consumido por ti: {self.sistema.consumo_propio} popeyos",
+            font=("Arial", 11, "bold"),
+            bg=self.colores["blanco"],
+            fg=self.colores["alerta"]
+        )
+        consumo_label.pack(pady=5)
+        
+        # Campo para cantidad
+        tk.Label(
+            ventana_consumo,
+            text="¿Cuántos popeyos te comiste?",
+            font=("Arial", 10),
+            bg=self.colores["blanco"],
+            fg=self.colores["texto"]
+        ).pack(pady=5)
+        
+        cantidad_var = tk.StringVar(value="1")
+        entrada_cantidad = tk.Entry(
+            ventana_consumo,
+            textvariable=cantidad_var,
+            font=("Arial", 12),
+            justify="center",
+            width=10
+        )
+        entrada_cantidad.pack(pady=5)
+        entrada_cantidad.focus()
+        
+        def confirmar_consumo():
+            try:
+                cantidad = int(cantidad_var.get())
+                if cantidad <= 0:
+                    messagebox.showerror("Error", "La cantidad debe ser mayor a 0")
+                    return
+                if cantidad > self.sistema.cantidad_actual:
+                    messagebox.showerror("Error", f"Solo hay {self.sistema.cantidad_actual} popeyos disponibles")
+                    return
+                
+                # Descontar del stock
+                self.sistema.cantidad_actual -= cantidad
+                # Incrementar consumo propio
+                self.sistema.consumo_propio += cantidad
+                
+                # Actualizar interfaz
+                color_stock = self.colores["exito"] if self.sistema.cantidad_actual > 5 else self.colores["alerta"] if self.sistema.cantidad_actual > 0 else self.colores["peligro"]
+                self.label_stock.configure(
+                    text=f"Stock: {self.sistema.cantidad_actual}",
+                    fg=color_stock
+                )
+                
+                # Guardar cambios
+                self.sistema.guardar_estado()
+                
+                # Cerrar ventana y mostrar confirmación
+                ventana_consumo.destroy()
+                messagebox.showinfo("Registrado", f"Se registraron {cantidad} popeyos como consumo propio.\nTotal consumido: {self.sistema.consumo_propio}\nStock restante: {self.sistema.cantidad_actual}")
+                
+            except ValueError:
+                messagebox.showerror("Error", "Ingresa un número válido")
+        
+        # Botones
+        botones_frame = tk.Frame(ventana_consumo, bg=self.colores["blanco"])
+        botones_frame.pack(pady=15)
+        
+        tk.Button(
+            botones_frame,
+            text="Cancelar",
+            font=("Arial", 10),
+            bg=self.colores["gris"],
+            fg=self.colores["blanco"],
+            command=ventana_consumo.destroy,
+            width=10
+        ).pack(side="left", padx=5)
+        
+        tk.Button(
+            botones_frame,
+            text="Confirmar",
+            font=("Arial", 10, "bold"),
+            bg=self.colores["alerta"],
+            fg=self.colores["blanco"],
+            command=confirmar_consumo,
+            width=10
+        ).pack(side="left", padx=5)
+    
+    def agregar_stock(self):
+        """Agrega un popeyo al stock actual."""
+        if self.sistema.cantidad_inicial == 0:
+            messagebox.showwarning("Sin Configuracion", "Primero debes configurar el inventario\n(Cantidad inicial, precio costo, precio venta)")
+            return
+        
+        self.sistema.cantidad_actual += 1
+        self.sistema.cantidad_inicial += 1  # También actualiza la cantidad inicial para mantener consistencia
+        
+        # Actualizar interfaz
+        color_stock = self.colores["exito"] if self.sistema.cantidad_actual > 5 else self.colores["alerta"] if self.sistema.cantidad_actual > 0 else self.colores["peligro"]
+        self.label_stock.configure(
+            text=f"Stock: {self.sistema.cantidad_actual}",
+            fg=color_stock
+        )
+        
+        # Guardar cambios
+        self.sistema.guardar_estado()
+        
+        # Mostrar notificación breve
+        self.label_stock.after(100, lambda: self.label_stock.configure(fg=self.colores["exito"]))
+        self.label_stock.after(300, lambda: self.label_stock.configure(fg=color_stock))
+    
+    def quitar_stock(self):
+        """Quita un popeyo del stock actual (mínimo 0)."""
+        if self.sistema.cantidad_inicial == 0:
+            messagebox.showwarning("Sin Configuracion", "Primero debes configurar el inventario\n(Cantidad inicial, precio costo, precio venta)")
+            return
+        
+        if self.sistema.cantidad_actual <= 0:
+            messagebox.showwarning("Stock Cero", "No hay popeyos para quitar del stock.")
+            return
+        
+        self.sistema.cantidad_actual -= 1
+        self.sistema.cantidad_inicial -= 1  # También actualiza la cantidad inicial para mantener consistencia
+        
+        # Actualizar interfaz
+        color_stock = self.colores["exito"] if self.sistema.cantidad_actual > 5 else self.colores["alerta"] if self.sistema.cantidad_actual > 0 else self.colores["peligro"]
+        self.label_stock.configure(
+            text=f"Stock: {self.sistema.cantidad_actual}",
+            fg=color_stock
+        )
+        
+        # Guardar cambios
+        self.sistema.guardar_estado()
+        
+        # Mostrar notificación breve
+        self.label_stock.after(100, lambda: self.label_stock.configure(fg=self.colores["peligro"]))
+        self.label_stock.after(300, lambda: self.label_stock.configure(fg=color_stock))
+    
     def actualizar_interfaz(self):
         """Actualiza todos los elementos de la interfaz."""
         # Stock
@@ -1468,6 +1708,9 @@ class InterfazPopeyos:
         # Estadísticas de fiados
         self.label_fiados_total.configure(text=f"Bs. {self.sistema.total_fiados_pendientes:.2f}")
         self.label_fiados_cantidad.configure(text=str(self.sistema.cantidad_fiados_pendientes))
+        
+        # Estadísticas de consumo propio
+        self.label_consumo_propio.configure(text=str(self.sistema.consumo_propio))
         
         # Panel de fuga
         if self.sistema.hay_fuga:
@@ -1523,6 +1766,7 @@ class InterfazPopeyos:
         self.label_ganancia_esperada.configure(text="Bs. 0.00")
         self.label_fiados_total.configure(text="Bs. 0.00")
         self.label_fiados_cantidad.configure(text="0")
+        self.label_consumo_propio.configure(text="0")
         self.frame_fuga.configure(bg=self.colores["exito"])
         self.label_fuga.configure(bg=self.colores["exito"], text="Sistema Listo para Configurar")
         self.label_validacion.configure(text="Estado de Ganancias: Sin ventas registradas", fg=self.colores["gris"])
@@ -1598,6 +1842,7 @@ class InterfazPopeyos:
             self.label_ganancia_esperada.configure(text="Bs. 0.00")
             self.label_fiados_total.configure(text="Bs. 0.00")
             self.label_fiados_cantidad.configure(text="0")
+            self.label_consumo_propio.configure(text="0")
             
             # Actualizar el label de stock (ya existe, se mantiene)
             self.label_stock.configure(
@@ -1691,6 +1936,7 @@ class InterfazPopeyos:
             self.label_ganancia_esperada.configure(text="Bs. 0.00")
             self.label_fiados_total.configure(text="Bs. 0.00")
             self.label_fiados_cantidad.configure(text="0")
+            self.label_consumo_propio.configure(text="0")
             
             # Actualizar label de stock a cero
             self.label_stock.configure(

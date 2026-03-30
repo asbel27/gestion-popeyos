@@ -1,39 +1,63 @@
 {
-  "cantidad_inicial": 40,
+  "cantidad_inicial": 47,
   "precio_costo": 1000.0,
   "precio_venta": 70.0,
-  "cantidad_actual": 29,
-  "ventas": [],
-  "historial": [],
-  "id_venta_actual": 1,
+  "cantidad_actual": 18,
+  "ventas": [
+    {
+      "id": 1,
+      "fecha": "2026-03-29 17:49:29",
+      "precio_venta": 70.0,
+      "ganancia": 70.0
+    }
+  ],
+  "historial": [
+    {
+      "id": 1,
+      "fecha": "2026-03-29 17:49:29",
+      "precio_venta": 70.0,
+      "ganancia": 70.0
+    }
+  ],
+  "id_venta_actual": 2,
   "fiados": [
     {
       "id": 1,
-      "nombre": "chin",
-      "cantidad": 3,
+      "nombre": "edi",
+      "cantidad": 8,
       "precio_unitario": 70.0,
-      "total": 210.0,
-      "fecha": "2026-03-27 01:19:40",
+      "total": 560.0,
+      "fecha": "2026-03-27 18:07:30",
       "pagado": false
     },
     {
       "id": 2,
-      "nombre": "mami",
-      "cantidad": 5,
+      "nombre": "chin",
+      "cantidad": 4,
       "precio_unitario": 70.0,
-      "total": 350.0,
-      "fecha": "2026-03-27 01:19:49",
+      "total": 280.0,
+      "fecha": "2026-03-27 18:08:19",
       "pagado": false
     },
     {
       "id": 3,
-      "nombre": "eddi",
-      "cantidad": 3,
+      "nombre": "mami",
+      "cantidad": 9,
       "precio_unitario": 70.0,
-      "total": 210.0,
-      "fecha": "2026-03-27 01:19:57",
+      "total": 630.0,
+      "fecha": "2026-03-27 18:08:56",
+      "pagado": false
+    },
+    {
+      "id": 4,
+      "nombre": "carolina",
+      "cantidad": 5,
+      "precio_unitario": 70.0,
+      "total": 350.0,
+      "fecha": "2026-03-28 14:06:08",
       "pagado": false
     }
   ],
-  "id_fiado_actual": 4
+  "id_fiado_actual": 6,
+  "consumo_propio": 2
 }

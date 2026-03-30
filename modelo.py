@@ -95,6 +95,7 @@ class ControlPopeyos:
     id_venta_actual: int = 1
     fiados: List[Fiado] = field(default_factory=list)  # Lista de ventas fiadas
     id_fiado_actual: int = 1  # ID para próximos fiados
+    consumo_propio: int = 0  # Cantidad de popeyos consumidos por uno mismo
     
     def __post_init__(self):
         if self.cantidad_inicial > 0 and self.cantidad_actual == 0:
@@ -608,7 +609,8 @@ class ControlPopeyos:
             "historial": [v.to_dict() for v in self.historial],
             "id_venta_actual": self.id_venta_actual,
             "fiados": [f.to_dict() for f in self.fiados],
-            "id_fiado_actual": self.id_fiado_actual
+            "id_fiado_actual": self.id_fiado_actual,
+            "consumo_propio": self.consumo_propio
         }
         with open(ruta, "w", encoding="utf-8") as f:
             json.dump(datos, f, indent=2, ensure_ascii=False)
@@ -633,6 +635,8 @@ class ControlPopeyos:
             # Cargar fiados (para compatibilidad con archivos antiguos)
             self.fiados = [Fiado.from_dict(f) for f in datos.get("fiados", [])]
             self.id_fiado_actual = datos.get("id_fiado_actual", 1)
+            # Cargar consumo propio (para compatibilidad con archivos antiguos)
+            self.consumo_propio = datos.get("consumo_propio", 0)
             return True
         except (json.JSONDecodeError, KeyError):
             return False
@@ -649,6 +653,7 @@ class ControlPopeyos:
         reporte.append(f"   Cantidad inicial: {self.cantidad_inicial}")
         reporte.append(f"   Cantidad actual:  {self.cantidad_actual}")
         reporte.append(f"   Popeyos vendidos: {self.cantidad_vendida}")
+        reporte.append(f"   Consumo propio:   {self.consumo_propio}")
         reporte.append("")
         reporte.append("DATOS FINANCIEROS:")
         reporte.append(f"   Precio de costo:    Bs. {self.precio_costo:.2f}")
